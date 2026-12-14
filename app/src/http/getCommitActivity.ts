@@ -1,4 +1,3 @@
-import { octokit } from '../constants/octokit';
 import { REPO_OWNER } from '../constants/RepoOwner';
 import { CommitActivityResponse, CommitActivityData } from '../types';
 

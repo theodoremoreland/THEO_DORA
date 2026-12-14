@@ -1,5 +1,4 @@
 // Custom
-import { octokit } from '../constants/octokit';
 import { Commit } from '../types';
 import { REPO_OWNER } from '../constants/RepoOwner';
 

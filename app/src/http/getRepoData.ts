@@ -1,10 +1,3 @@
-// GitHub
-import { OctokitResponse } from '@octokit/types';
-
-// Custom
-import { octokit } from '../constants/octokit';
-import covertDateToISOString from '../utils/convertDateToISOString';
-
 // Types
 import { RepoData } from '../types';
 

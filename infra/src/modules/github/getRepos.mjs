@@ -1,13 +1,11 @@
 // Custom
-import { octokit } from "../../constants/octokit";
-import covertDateToISOString from "../../utils/convertDateToISOString";
+import { octokit } from "../../constants/octokit.mjs";
+import covertDateToISOString from "../../utils/convertDateToISOString.mjs";
 
 export const getRepos = async () => {
   const response = await octokit.request(
     "GET /user/repos?per_page=100&affiliation=owner&visibility=public&sort=created",
     {
-      owner: "octocat",
-      repo: "hello-world",
       mediaType: {
         previews: ["mercy"],
       },

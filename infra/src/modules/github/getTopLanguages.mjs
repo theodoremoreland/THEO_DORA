@@ -1,5 +1,5 @@
 // Custom
-import { octokit } from "../../constants/octokit";
+import { octokit } from "../../constants/octokit.mjs";
 
 export const getTopLanguages = async (repo) => {
   const response = await octokit.request(

@@ -1,6 +1,6 @@
 // Custom
-import { octokit } from "../../constants/octokit";
-import { REPO_OWNER } from "../../constants/RepoOwner";
+import { octokit } from "../../constants/octokit.mjs";
+import { REPO_OWNER } from "../../constants/RepoOwner.mjs";
 
 const RECENT_COMMITS_QUERY = `
   query getRecentCommits($owner: String!, $repo: String!) {

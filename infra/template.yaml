@@ -303,7 +303,7 @@ Resources:
           conf: high
     Properties:
       CodeUri: ./
-      Handler: src/handlers/get-repo-data.getRepoDataHandler
+      Handler: src/handlers/get-repos.getReposHandler
       Runtime: nodejs22.x
       Architectures:
         - x86_64
@@ -333,7 +333,7 @@ Resources:
           conf: high
     Properties:
       CodeUri: ./
-      Handler: src/handlers/get-sonar-measures.getSonarMeasuresHandler
+      Handler: src/handlers/get-commit-activity.getCommitActivityHandler
       Runtime: nodejs22.x
       Architectures:
         - x86_64
@@ -363,7 +363,7 @@ Resources:
           conf: high
     Properties:
       CodeUri: ./
-      Handler: src/handlers/get-sonar-measures.getSonarMeasuresHandler
+      Handler: src/handlers/get-recent-commits.getRecentCommitsHandler
       Runtime: nodejs22.x
       Architectures:
         - x86_64
@@ -393,7 +393,7 @@ Resources:
           conf: high
     Properties:
       CodeUri: ./
-      Handler: src/handlers/get-sonar-measures.getSonarMeasuresHandler
+      Handler: src/handlers/get-top-languages.getTopLanguagesHandler
       Runtime: nodejs22.x
       Architectures:
         - x86_64

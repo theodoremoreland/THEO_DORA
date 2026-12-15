@@ -1,20 +1,26 @@
 // Custom
-import { TopLanguagesData, TopLanguagesResponse } from '../types';
-import { REPO_OWNER } from '../constants/RepoOwner';
+import { TopLanguagesData } from '../types';
+
+const INFRA_API_URL = import.meta.env.VITE_INFRA_API_URL;
 
 export const getTopLanguages = async (
-    repo: string
+    projectName: string
 ): Promise<TopLanguagesData> => {
-    const response: TopLanguagesResponse = await octokit.request(
-        `GET /repos/{owner}/{repo}/languages`,
-        {
-            owner: REPO_OWNER,
-            repo,
-            headers: {
-                'X-GitHub-Api-Version': '2026-03-10',
-            },
-        }
-    );
+    const url = `${INFRA_API_URL}/recent-commits?project_name=${projectName}`;
 
-    return response.data;
+    const response = await fetch(url, {
+        headers: {
+            'Content-Type': 'application/json',
+        },
+    });
+
+    if (!response.ok) {
+        throw new Error(
+            `Failed to fetch Sonar quality measures: ${response.statusText}`
+        );
+    }
+
+    const data: TopLanguagesData = await response.json();
+
+    return data;
 };

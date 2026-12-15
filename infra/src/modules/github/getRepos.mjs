@@ -2,7 +2,7 @@
 import { octokit } from "../../constants/octokit";
 import covertDateToISOString from "../../utils/convertDateToISOString";
 
-export const getRepoData = async () => {
+export const getRepos = async () => {
   const response = await octokit.request(
     "GET /user/repos?per_page=100&affiliation=owner&visibility=public&sort=created",
     {

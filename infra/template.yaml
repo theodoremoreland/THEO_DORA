@@ -293,6 +293,126 @@ Resources:
             Path: /dora
             Method: GET
 
+  GetReposFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: "Handles GET requests for GitHub projects."
+        trust:
+          src: authored
+          conf: high
+    Properties:
+      CodeUri: ./
+      Handler: src/handlers/get-repo-data.getRepoDataHandler
+      Runtime: nodejs22.x
+      Architectures:
+        - x86_64
+      MemorySize: 128
+      Timeout: 10
+      Environment:
+        # Ref functions are not read when running API locally, must substitute with env.json
+        Variables:
+          GITHUB_TOKEN:
+            Ref: GitHubToken
+      Events:
+        GetSonarMeasures:
+          Type: Api
+          Properties:
+            RestApiId:
+              Ref: ProjectEventsApi
+            Path: /repos
+            Method: GET
+
+  GetCommitActivityFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: "Handles GET requests for project commit activity."
+        trust:
+          src: authored
+          conf: high
+    Properties:
+      CodeUri: ./
+      Handler: src/handlers/get-sonar-measures.getSonarMeasuresHandler
+      Runtime: nodejs22.x
+      Architectures:
+        - x86_64
+      MemorySize: 128
+      Timeout: 10
+      Environment:
+        # Ref functions are not read when running API locally, must substitute with env.json
+        Variables:
+          GITHUB_TOKEN:
+            Ref: GitHubToken
+      Events:
+        GetSonarMeasures:
+          Type: Api
+          Properties:
+            RestApiId:
+              Ref: ProjectEventsApi
+            Path: /commit-activity
+            Method: GET
+
+  GetRecentCommitsFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: "Handles GET requests for project's recent commits."
+        trust:
+          src: authored
+          conf: high
+    Properties:
+      CodeUri: ./
+      Handler: src/handlers/get-sonar-measures.getSonarMeasuresHandler
+      Runtime: nodejs22.x
+      Architectures:
+        - x86_64
+      MemorySize: 128
+      Timeout: 10
+      Environment:
+        # Ref functions are not read when running API locally, must substitute with env.json
+        Variables:
+          GITHUB_TOKEN:
+            Ref: GitHubToken
+      Events:
+        GetSonarMeasures:
+          Type: Api
+          Properties:
+            RestApiId:
+              Ref: ProjectEventsApi
+            Path: /recent-commits
+            Method: GET
+
+  GetTopLanguagesFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: "Handles GET requests for project's top programming languages."
+        trust:
+          src: authored
+          conf: high
+    Properties:
+      CodeUri: ./
+      Handler: src/handlers/get-sonar-measures.getSonarMeasuresHandler
+      Runtime: nodejs22.x
+      Architectures:
+        - x86_64
+      MemorySize: 128
+      Timeout: 10
+      Environment:
+        # Ref functions are not read when running API locally, must substitute with env.json
+        Variables:
+          GITHUB_TOKEN:
+            Ref: GitHubToken
+      Events:
+        GetSonarMeasures:
+          Type: Api
+          Properties:
+            RestApiId:
+              Ref: ProjectEventsApi
+            Path: /top-languages
+            Method: GET
+
 Outputs:
   ApiEndpoint:
     Description: API Gateway endpoint URL

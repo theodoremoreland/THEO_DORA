@@ -1,5 +1,5 @@
 // Custom
-import { getRepoData } from "../modules/github/index.mjs";
+import { getRepos } from "../modules/github/index.mjs";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -7,7 +7,7 @@ const CORS_HEADERS = {
   "Access-Control-Allow-Methods": "GET,OPTIONS",
 };
 
-export const getRepoDataHandler = async (event) => {
+export const getReposHandler = async (event) => {
   const httpMethod = event.requestContext?.http?.method || event.httpMethod;
 
   if (httpMethod === "OPTIONS") {
@@ -19,7 +19,7 @@ export const getRepoDataHandler = async (event) => {
   }
 
   try {
-    const data = await getRepoData();
+    const data = await getRepos();
 
     return {
       statusCode: 200,

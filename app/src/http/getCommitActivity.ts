@@ -1,29 +1,31 @@
-import { octokit } from '../constants/octokit';
-import { REPO_OWNER } from '../constants/RepoOwner';
-import { CommitActivityResponse, CommitActivityData } from '../types';
+import { CommitActivityData } from '../types';
+
+const INFRA_API_URL = import.meta.env.VITE_INFRA_API_URL;
 
 /**
  * In theory, this returns data for 364 days, including today as that can be divided by 52 weeks.
  * It's approximately a year, but naturally doesn't include exactly a year's worth (365 or 366).
- * @param {string} repo - Name of repository
+ * @param {string} projectName - Name of repository
  * @returns {Promise<CommitActivityData>} - Only shows activity authored by the supplied Repo Owner (e.g. commits authored by dependabot won't show)
  */
 export const getCommitActivity = async (
-    repo: string
+    projectName: string
 ): Promise<CommitActivityData> => {
-    const response: CommitActivityResponse = await octokit.request(
-        'GET /repos/{owner}/{repo}/stats/commit_activity',
-        {
-            owner: REPO_OWNER,
-            repo,
-        }
-    );
+    const url = `${INFRA_API_URL}/commit-activity?project_name=${projectName}`;
 
-    if (response.status === 202) {
+    const response = await fetch(url, {
+        headers: {
+            'Content-Type': 'application/json',
+        },
+    });
+
+    if (!response.ok) {
         throw new Error(
-            `GitHub is still calculating commit activity for ${repo}. Please try again later.`
+            `Failed to fetch commit activity for ${projectName}: ${response.statusText}`
         );
     }
 
-    return response.data;
+    const data: CommitActivityData = await response.json();
+
+    return data;
 };

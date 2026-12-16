@@ -6,6 +6,7 @@
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.398.0",
     "@aws-sdk/lib-dynamodb": "^3.398.0",
+    "@octokit/core": "^7.0.8",
     "dayjs": "^1.11.23"
   },
   "devDependencies": {

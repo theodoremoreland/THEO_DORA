@@ -12,6 +12,10 @@ Parameters:
     Type: String
     Default: "https://sonarcloud.io"
     Description: URL for SonarQube Cloud.
+  GitHubToken:
+    Type: String
+    NoEcho: true
+    Description: The access token used to access GitHub API.
 
 Resources:
   ProjectEventsTable:

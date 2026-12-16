@@ -17,7 +17,7 @@ export const getRecentCommits = async (
 
     if (!response.ok) {
         throw new Error(
-            `Failed to fetch Sonar quality measures: ${response.statusText}`
+            `Failed to fetch recent commits for ${projectName}: ${response.statusText}`
         );
     }
 

@@ -21,7 +21,7 @@ export const getCommitActivity = async (
 
     if (!response.ok) {
         throw new Error(
-            `Failed to fetch Sonar quality measures: ${response.statusText}`
+            `Failed to fetch commit activity for ${projectName}: ${response.statusText}`
         );
     }
 

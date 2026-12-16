@@ -6,7 +6,7 @@ const INFRA_API_URL = import.meta.env.VITE_INFRA_API_URL;
 export const getTopLanguages = async (
     projectName: string
 ): Promise<TopLanguagesData> => {
-    const url = `${INFRA_API_URL}/recent-commits?project_name=${projectName}`;
+    const url = `${INFRA_API_URL}/top-languages?project_name=${projectName}`;
 
     const response = await fetch(url, {
         headers: {
@@ -16,7 +16,7 @@ export const getTopLanguages = async (
 
     if (!response.ok) {
         throw new Error(
-            `Failed to fetch Sonar quality measures: ${response.statusText}`
+            `Failed to fetch top languages for ${projectName}: ${response.statusText}`
         );
     }
 

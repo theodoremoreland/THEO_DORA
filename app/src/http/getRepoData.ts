@@ -13,9 +13,7 @@ export const getRepoData = async (): Promise<RepoData[]> => {
     });
 
     if (!response.ok) {
-        throw new Error(
-            `Failed to fetch Sonar quality measures: ${response.statusText}`
-        );
+        throw new Error(`Failed to fetch repos: ${response.statusText}`);
     }
 
     const data: RepoData[] = await response.json();
